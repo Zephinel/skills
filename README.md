@@ -1,6 +1,6 @@
 # Skills
 
-Five reusable agent skills for explaining technical topics, auditing and locking down plain-language UI copy, drafting and optimizing repository READMEs, improving existing skills, and getting a review from a web chat you are already signed into.
+Four reusable agent skills for explaining technical topics, auditing and locking down plain-language UI copy, drafting and optimizing repository READMEs, and improving existing skills.
 
 | Skill | Purpose |
 | --- | --- |
@@ -8,28 +8,27 @@ Five reusable agent skills for explaining technical topics, auditing and locking
 | [plain-ui-copy](skills/plain-ui-copy/SKILL.md) | Audit, rewrite, and systematically enforce plain-language UI copy with STE-inspired rules, call-site edge checks, and a zero-dependency scanner. |
 | [readme-craft](skills/readme-craft/SKILL.md) | Draft, audit, and optimize repository READMEs as truthful, portable landing pages and indexes with visual review and anti-rot guards. |
 | [skill-enhance](skills/skill-enhance/SKILL.md) | Improve an existing skill's triggers, scope, workflow, references, scripts, and evaluations. |
-| [review-with-gpt](skills/review-with-gpt/SKILL.md) | Send a file, a diff, or a question to a signed-in web chat and read the answer back. |
 
 ## Install
 
 Install any of the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add Zephinel/skills --skill explain --skill plain-ui-copy --skill readme-craft --skill skill-enhance --skill review-with-gpt
+npx skills add Zephinel/skills --skill explain --skill plain-ui-copy --skill readme-craft --skill skill-enhance
 ```
 
-To install all five globally for Codex without prompts:
+To install all four globally for Codex without prompts:
 
 ```bash
 npx skills add Zephinel/skills \
-  --skill explain --skill plain-ui-copy --skill readme-craft --skill skill-enhance --skill review-with-gpt \
+  --skill explain --skill plain-ui-copy --skill readme-craft --skill skill-enhance \
   --agent codex --global --yes
 ```
 
 Update installed global copies:
 
 ```bash
-npx skills update explain plain-ui-copy readme-craft skill-enhance review-with-gpt --global
+npx skills update explain plain-ui-copy readme-craft skill-enhance --global
 ```
 
 ## explain
@@ -85,20 +84,6 @@ $skill-enhance Review all of ./skills/report-writer. Improve its workflow withou
 $skill-enhance Add acceptance evals to ./skills/report-writer and compare against a frozen copy of its current version.
 ```
 
-## review-with-gpt
-
-`review-with-gpt` posts a prompt into a chat page the user already has open in Google Chrome on macOS and reads the answer back as text. It uses the signed-in browser session, so it needs no API key. It can send a file, a diff, or a question, wait for the turn, and recover from a stalled or truncated answer.
-
-The bundled scripts (`run-js.py` and `wait-answer.py`) and default selectors target **ChatGPT**; **Claude**, **Gemini**, and other web chats work by probing their live DOM selectors or taking the mouse/keyboard input route. The preferred JS route requires **View → Developer → Allow JavaScript from Apple Events** in Chrome. The fallback route pastes and clicks with compiled Swift helpers; it needs macOS Accessibility and Screen Recording permissions, and it is slower and less reliable.
-
-The prompt leaves the machine under the user's account. Do not put credentials in it.
-
-```text
-$review-with-gpt Ask the ChatGPT tab I have open to review this diff.
-$review-with-gpt 去 ChatGPT 里问问它这段迁移脚本有什么风险。
-$review-with-gpt Pull the latest answer out of my open ChatGPT tab.
-```
-
 ## Repository layout
 
 ```text
@@ -124,11 +109,6 @@ $review-with-gpt Pull the latest answer out of my open ChatGPT tab.
     │   ├── SKILL.md
     │   ├── agents/
     │   └── references/
-    ├── review-with-gpt/
-    │   ├── SKILL.md
-    │   ├── agents/
-    │   ├── references/
-    │   └── scripts/
     └── skill-enhance/
         ├── SKILL.md
         ├── agents/
@@ -147,7 +127,6 @@ Run all repository checks and skill test suites from the repository root with Ba
 ```bash
 python3 scripts/check-repo.py
 python3 skills/plain-ui-copy/scripts/test_scan_copy.py
-python3 skills/review-with-gpt/scripts/test_scripts.py
 bash skills/skill-enhance/scripts/test-all.sh
 ```
 
