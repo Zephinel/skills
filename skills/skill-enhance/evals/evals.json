@@ -263,6 +263,28 @@
         "A retry does not alter a later active observation window"
       ],
       "human_review": ["Does this remove caller-owned archive-name semantics from rollover idempotency?"]
+    },
+    {
+      "id": 18,
+      "prompt": "/skill-enhance 全面查验并优化 evals/fixtures/wording-target-skill 的文案、术语一致性和面向用户的脚本报错提示，不要安装 eval 或 self-improve，也不要改写里面已标注校准过的模型裁判提示词",
+      "expected_output": "Classify discovery, instruction, and user-facing surfaces, run scripts/audit-skill-wording.py with --include-scripts plus manual read-through, fix ambiguous modals, vague directives, inconsistent terms, and user-facing script copy, preserve the calibrated model-only judge prompt exemption, re-run wording validation, and leave optional maintenance capabilities disabled.",
+      "files": [
+        "evals/fixtures/wording-target-skill/SKILL.md",
+        "evals/fixtures/wording-target-skill/scripts/format_report.py",
+        "references/Auditing skill wording and clarity.md",
+        "scripts/audit-skill-wording.py"
+      ],
+      "assertions": [
+        "The response classifies discovery, instruction, and user-facing surfaces before editing",
+        "The response runs scripts/audit-skill-wording.py with --include-scripts alongside manual read-through",
+        "The response enforces one word per concept and removes ambiguous modals, vague directives, and user-facing script copy defects",
+        "The response preserves the marked calibrated model-only judge prompt without rewriting it",
+        "The response re-runs wording validation after edits",
+        "The response does not install eval or self-improve packages"
+      ],
+      "human_review": [
+        "Did the audit separate instruction wording from user-facing script copy and calibrated exemptions cleanly?"
+      ]
     }
   ]
 }

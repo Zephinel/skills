@@ -16,7 +16,15 @@
     "should_trigger": true
   },
   {
+    "query": "Audit wording, terminology consistency, and CLI error messages in ./skills/db-migrator and fix them.",
+    "should_trigger": true
+  },
+  {
     "query": "草拟一个全新的技能，教 agent 怎么给 React 组件写单元测试",
+    "should_trigger": false
+  },
+  {
+    "query": "Audit src/copy/settings.ts for plain-language UI copy defects and pluralization edge cases.",
     "should_trigger": false
   },
   {

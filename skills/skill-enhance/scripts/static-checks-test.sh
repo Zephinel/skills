@@ -10,6 +10,7 @@ done
 python3 -m py_compile \
   "$ROOT/assets/append-memory-entry-template.py" \
   "$ROOT/assets/append-memory-template.py" \
+  "$ROOT/scripts/audit-skill-wording.py" \
   "$ROOT/scripts/run-eval-cases.py" \
   "$ROOT"/scripts/eval_*.py
 

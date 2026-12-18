@@ -7,7 +7,7 @@ Four reusable agent skills for explaining technical topics, auditing and locking
 | [explain](skills/explain/SKILL.md) | Explain concepts, mechanisms, procedures, and differences with clear language and focused visuals. |
 | [plain-ui-copy](skills/plain-ui-copy/SKILL.md) | Audit, rewrite, and systematically enforce plain-language UI copy with STE-inspired rules, call-site edge checks, and a zero-dependency scanner. |
 | [readme-craft](skills/readme-craft/SKILL.md) | Draft, audit, and optimize repository READMEs as truthful, portable landing pages and indexes with visual review and anti-rot guards. |
-| [skill-enhance](skills/skill-enhance/SKILL.md) | Improve an existing skill's triggers, scope, workflow, references, scripts, and evaluations. |
+| [skill-enhance](skills/skill-enhance/SKILL.md) | Improve an existing skill's triggers, scope, workflow, wording and terminology clarity, references, scripts, and evaluations. |
 
 ## Install
 
@@ -69,7 +69,7 @@ $readme-craft Add a README.zh.md matching README.md with localized anchors, UI l
 
 ## skill-enhance
 
-`skill-enhance` improves a skill that already exists. It can make a focused correction or review the whole skill while preserving its intended scope.
+`skill-enhance` improves a skill that already exists. It handles focused fixes or whole-skill upgrades while preserving the skill's intended scope. It also audits wording, terminology, and user-facing script strings with a zero-dependency scanner (`scripts/audit-skill-wording.py`).
 
 Optional maintenance capabilities require explicit approval:
 
@@ -130,7 +130,7 @@ python3 skills/plain-ui-copy/scripts/test_scan_copy.py
 bash skills/skill-enhance/scripts/test-all.sh
 ```
 
-`check-repo.py` validates skill frontmatter, `agents/openai.yaml`, relative Markdown links, Python syntax, and strict JSON across all skills. `skill-enhance/scripts/test-all.sh` checks shell and Python syntax, JSON data, evaluation lifecycle, path safety, reference isolation, evidence handling, memory binding, and lock behavior. GitHub Actions runs these suites on Linux and macOS with Python 3.12.
+`check-repo.py` validates skill frontmatter, `agents/openai.yaml`, relative Markdown links, Python syntax, and strict JSON across all skills. `skill-enhance/scripts/test-all.sh` checks shell and Python syntax, wording-audit rules, JSON data, evaluation lifecycle, path safety, reference isolation, evidence handling, memory binding, and lock behavior. GitHub Actions runs these suites on Linux and macOS with Python 3.12.
 
 To check skill discovery without installing anything:
 

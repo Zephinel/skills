@@ -6,6 +6,7 @@ trap 'rm -rf "$CACHE_ROOT"' EXIT
 export PYTHONPYCACHEPREFIX="$CACHE_ROOT"
 for test_script in \
   static-checks-test.sh \
+  wording-audit-test.sh \
   self-test.sh \
   path-safety-regressions-test.sh \
   eval-self-test.sh \

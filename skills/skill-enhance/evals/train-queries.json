@@ -16,7 +16,15 @@
     "should_trigger": true
   },
   {
+    "query": "按 plain-language 和一词一义标准查验并优化 ./skills/deploy-helper 这个技能的文案、术语和报错提示",
+    "should_trigger": true
+  },
+  {
     "query": "帮我从零创建一个全新的技能，用来自动生成周报",
+    "should_trigger": false
+  },
+  {
+    "query": "审查我们 Web App 设置页的所有英文 UI 文案并加上文本栅栏测试",
     "should_trigger": false
   },
   {
