@@ -26,8 +26,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 
-FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
-LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+FENCE_OPEN_RE = re.compile(r"^\s*(?:>\s*)*(`{3,}|~{3,})(.*)$")
+FENCE_CLOSE_RE = re.compile(r"^\s*(?:>\s*)*(`{3,}|~{3,})\s*$")
+URI_SCHEME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
@@ -69,41 +70,191 @@ def parse_frontmatter(text: str) -> dict[str, str]:
     return data
 
 
-def strip_fenced_blocks(text: str) -> list[tuple[int, str]]:
-    out: list[tuple[int, str]] = []
-    in_fence = False
-    fence_char = ""
-    fence_len = 0
-    for lineno, line in enumerate(text.splitlines(), start=1):
-        m = FENCE_RE.match(line)
-        if m:
-            marker = m.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_char = marker[0]
-                fence_len = len(marker)
-                continue
-            if marker[0] == fence_char and len(marker) >= fence_len:
-                in_fence = False
-                continue
-        if not in_fence:
-            out.append((lineno, line))
-    return out
+def find_matching_backticks(text: str, start: int, count: int) -> int:
+    n = len(text)
+    i = start
+    while i < n:
+        if text[i] == "`":
+            run = 1
+            while i + run < n and text[i + run] == "`":
+                run += 1
+            if run == count:
+                return i
+            i += run
+        else:
+            i += 1
+    return -1
+
+
+def scan_to_closing_paren(text: str, start: int) -> int:
+    n = len(text)
+    i = start
+    while i < n and text[i].isspace():
+        i += 1
+    if i < n and text[i] == ")":
+        return i
+    if i >= n or text[i] not in ('"', "'", "("):
+        return -1
+    opener = text[i]
+    closer = ")" if opener == "(" else opener
+    i += 1
+    while i < n and text[i] != closer:
+        if text[i] == "\\" and i + 1 < n:
+            i += 2
+            continue
+        if opener == "(" and text[i] == "(":
+            return -1
+        i += 1
+    if i >= n or text[i] != closer:
+        return -1
+    i += 1
+    while i < n and text[i].isspace():
+        i += 1
+    return i if (i < n and text[i] == ")") else -1
+
+
+def parse_link_destination(text: str, start: int) -> tuple[str, int] | None:
+    n = len(text)
+    if start >= n or text[start] != "(":
+        return None
+    i = start + 1
+    while i < n and text[i].isspace():
+        i += 1
+    if i >= n:
+        return None
+    if text[i] == "<":
+        end_angle = text.find(">", i + 1)
+        if end_angle == -1:
+            return None
+        target = text[i + 1 : end_angle].strip()
+        close_paren = scan_to_closing_paren(text, end_angle + 1)
+        return (target, close_paren + 1) if close_paren != -1 else None
+    depth = 1
+    dest: list[str] = []
+    while i < n and depth > 0:
+        ch = text[i]
+        if ch == "\\" and i + 1 < n:
+            dest.append(text[i + 1])
+            i += 2
+            continue
+        if ch == "(":
+            depth += 1
+            dest.append(ch)
+            i += 1
+            continue
+        if ch == ")":
+            depth -= 1
+            if depth == 0:
+                return "".join(dest).strip(), i + 1
+            dest.append(ch)
+            i += 1
+            continue
+        if ch.isspace():
+            if depth != 1:
+                return None
+            close_paren = scan_to_closing_paren(text, i + 1)
+            return ("".join(dest).strip(), close_paren + 1) if close_paren != -1 else None
+        dest.append(ch)
+        i += 1
+    return None
+
+
+def extract_inline_links(line: str) -> tuple[list[str], bool]:
+    """Extract Markdown link/image targets outside code spans and HTML comments."""
+    targets: list[str] = []
+    opens_comment = False
+    n = len(line)
+    i = 0
+    while i < n:
+        ch = line[i]
+        if ch == "`":
+            ticks = 1
+            while i + ticks < n and line[i + ticks] == "`":
+                ticks += 1
+            close = find_matching_backticks(line, i + ticks, ticks)
+            i = (close + ticks) if close != -1 else (i + ticks)
+            continue
+        if line.startswith("<!--", i):
+            end_c = line.find("-->", i + 4)
+            if end_c == -1:
+                opens_comment = True
+                break
+            i = end_c + 3
+            continue
+        if ch == "[" or (ch == "!" and i + 1 < n and line[i + 1] == "["):
+            label_start = i + 2 if ch == "!" else i + 1
+            j = label_start
+            depth = 1
+            while j < n and depth > 0:
+                if line[j] == "`":
+                    ticks = 1
+                    while j + ticks < n and line[j + ticks] == "`":
+                        ticks += 1
+                    close = find_matching_backticks(line, j + ticks, ticks)
+                    j = (close + ticks) if close != -1 else (j + ticks)
+                    continue
+                if line[j] == "\\" and j + 1 < n:
+                    j += 2
+                    continue
+                if line[j] == "[":
+                    depth += 1
+                elif line[j] == "]":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            if depth == 0 and j + 1 < n and line[j + 1] == "(":
+                parsed = parse_link_destination(line, j + 1)
+                if parsed is not None:
+                    dest, after = parsed
+                    nested, _ = extract_inline_links(line[label_start:j])
+                    targets.extend(nested)
+                    targets.append(dest)
+                    i = after
+                    continue
+        i += 1
+    return targets, opens_comment
 
 
 def check_markdown_links(md_path: Path, errors: list[str]) -> None:
     text = md_path.read_text(encoding="utf-8")
-    for lineno, line in strip_fenced_blocks(text):
-        # Ignore inline code spans so example markdown syntax isn't treated as a link.
-        scrubbed = re.sub(r"`[^`]*`", "", line)
-        for match in LINK_RE.finditer(scrubbed):
-            raw_target = match.group(1).strip()
+    in_fence = False
+    fence_char = ""
+    fence_len = 0
+    in_comment = False
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if in_comment:
+            end_c = line.find("-->")
+            if end_c == -1:
+                continue
+            in_comment = False
+            line = line[end_c + 3 :]
+            if not line.strip():
+                continue
+        if not in_fence:
+            m = FENCE_OPEN_RE.match(line)
+            if m:
+                marker, info = m.group(1), m.group(2)
+                if not (marker[0] == "`" and "`" in info):
+                    in_fence = True
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                    continue
+        else:
+            m = FENCE_CLOSE_RE.match(line)
+            if m and m.group(1)[0] == fence_char and len(m.group(1)) >= fence_len:
+                in_fence = False
+            continue
+
+        targets, opens_comment = extract_inline_links(line)
+        if opens_comment:
+            in_comment = True
+        for raw_target in targets:
             if not raw_target:
                 continue
-            target = raw_target.split()[0].strip("<>")
-            if target.startswith(("#", "http://", "https://", "mailto:")):
+            if raw_target.startswith(("#", "//", "/")) or URI_SCHEME_RE.match(raw_target):
                 continue
-            path_part = target.split("#", 1)[0]
+            path_part = raw_target.split("#", 1)[0].split("?", 1)[0]
             if not path_part:
                 continue
             decoded = urllib.parse.unquote(path_part)

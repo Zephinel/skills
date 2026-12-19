@@ -36,7 +36,7 @@
     "should_trigger": false
   },
   {
-    "query": "帮我跑一下 skills/plain-ui-copy 里的单元测试，看看有没有报错",
+    "query": "帮我跑一下 skills/plain-wording 里的单元测试，看看有没有报错",
     "should_trigger": false
   }
 ]

@@ -1,6 +1,6 @@
 ---
 name: skill-enhance
-description: "Use this skill to improve an existing Agent Skill / 技能. Refine triggers, scope, workflow, wording and terminology clarity, references, scripts, or evals. Install an acceptance-eval package or a controlled self-improve package only with explicit approval. Do not use for creating a new skill or auditing product UI copy outside a skill."
+description: "Use this skill to improve an existing Agent Skill / 技能. Refine triggers, scope, workflow, wording and terminology clarity, references, scripts, or evals. Install an acceptance-eval package or a controlled self-improve package only with explicit approval. Do not use for creating a new skill or auditing product UI copy, developer docs, or public doc comments outside a skill."
 argument-hint: "可选：目标技能路径或名称、优化范围（单点修复 / 整技能升级）、主要方向、可选能力（none / eval package / self-improve + eval package）"
 user-invocable: true
 ---
@@ -20,7 +20,7 @@ Use this skill when the user wants to improve an existing skill, for example:
 - optionally install an acceptance-eval package.
 - optionally install a controlled self-improve package that accumulates evidence.
 
-Do not use it to create a brand-new skill or to audit general product UI copy outside a skill. Hand off to an installed skill-creation or UI-copy workflow when available. Otherwise explain the boundary.
+Do not use it to create a brand-new skill or to audit product UI copy, developer docs, or public doc comments outside a skill. Hand off to an installed skill-creation or wording workflow (such as `plain-wording`) when available. Otherwise explain the boundary.
 
 ## Resolve Two Decisions Separately
 

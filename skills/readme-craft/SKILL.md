@@ -1,6 +1,6 @@
 ---
 name: readme-craft
-description: Draft, audit, localize, and optimize repository README files as concise, truthful landing pages and indexes for users, developers, contributors, and AI coding agents. Use when asked to create, review, slim down, rewrite, translate, or sync README files, check README links/screenshots, or enforce registry portability (e.g. "起草 README", "优化 README", "审查 README", "补充中英文 README"). Not for full API manuals, changelogs, or in-app UI copy.
+description: Draft, audit, localize, and optimize repository README files as concise, truthful landing pages and indexes for users, developers, contributors, and AI coding agents. Use when asked to create, review, slim down, rewrite, translate, or sync README files, check README links/screenshots, or enforce registry portability (e.g. "起草 README", "优化 README", "审查 README", "补充中英文 README"). Not for developer docs (docs/, API manuals), public doc comments, in-app UI copy (use plain-wording), or changelogs.
 ---
 
 # README Craft

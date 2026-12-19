@@ -1,0 +1,4 @@
+interface:
+  display_name: "plain-wording"
+  short_description: "Audit, rewrite, and lock down UI copy, developer docs, and public doc comments with STE-inspired rules and text fences"
+  default_prompt: "Use $plain-wording to audit UI copy, developer documentation, or public doc comments, check truth to code and edge cases, and add wording tests or a text fence."

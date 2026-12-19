@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Explain concepts, mechanisms, procedures, or differences with ASD-STE100-inspired language and focused visuals. Use for STE-style explanations, simplified technical explanations, or requests to understand a topic through diagrams, trees, pseudocode, or diffs. Match the user's language and add visuals when useful. Not for code implementation, full website design, or formal standards certification.
+description: Explain concepts, mechanisms, procedures, or differences with ASD-STE100-inspired language and focused visuals. Use for STE-style explanations, simplified technical explanations, or requests to understand a topic through diagrams, trees, pseudocode, or diffs. Match the user's language and add visuals when useful. Not for code implementation, full website design, auditing or rewriting UI copy, developer docs, or public doc comments (use plain-wording), or formal standards certification.
 ---
 
 # Explain

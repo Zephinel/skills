@@ -1,11 +1,11 @@
 # Skills
 
-Four reusable agent skills for explaining technical topics, auditing and locking down plain-language UI copy, drafting and optimizing repository READMEs, and improving existing skills.
+Four reusable agent skills for explaining technical topics, auditing and locking down plain-language UI copy, developer docs, and public doc comments, drafting and optimizing repository READMEs, and improving existing skills.
 
 | Skill | Purpose |
 | --- | --- |
 | [explain](skills/explain/SKILL.md) | Explain concepts, mechanisms, procedures, and differences with clear language and focused visuals. |
-| [plain-ui-copy](skills/plain-ui-copy/SKILL.md) | Audit, rewrite, and systematically enforce plain-language UI copy with STE-inspired rules, call-site edge checks, and a zero-dependency scanner. |
+| [plain-wording](skills/plain-wording/SKILL.md) | Audit, rewrite, and systematically enforce plain-language UI copy, developer docs, and public doc comments with STE-inspired rules and a zero-dependency scanner. |
 | [readme-craft](skills/readme-craft/SKILL.md) | Draft, audit, and optimize repository READMEs as truthful, portable landing pages and indexes with visual review and anti-rot guards. |
 | [skill-enhance](skills/skill-enhance/SKILL.md) | Improve an existing skill's triggers, scope, workflow, wording and terminology clarity, references, scripts, and evaluations. |
 
@@ -14,21 +14,21 @@ Four reusable agent skills for explaining technical topics, auditing and locking
 Install any of the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add Zephinel/skills --skill explain --skill plain-ui-copy --skill readme-craft --skill skill-enhance
+npx skills add Zephinel/skills --skill explain --skill plain-wording --skill readme-craft --skill skill-enhance
 ```
 
 To install all four globally for Codex without prompts:
 
 ```bash
 npx skills add Zephinel/skills \
-  --skill explain --skill plain-ui-copy --skill readme-craft --skill skill-enhance \
+  --skill explain --skill plain-wording --skill readme-craft --skill skill-enhance \
   --agent codex --global --yes
 ```
 
 Update installed global copies:
 
 ```bash
-npx skills update explain plain-ui-copy readme-craft skill-enhance --global
+npx skills update explain plain-wording readme-craft skill-enhance --global
 ```
 
 ## explain
@@ -45,16 +45,16 @@ $explain Compare these two implementations and show the change as a diff.
 $explain Explain this deployment procedure in Chinese.
 ```
 
-## plain-ui-copy
+## plain-wording
 
-`plain-ui-copy` audits, rewrites, and locks down user-facing UI copy (prompts, settings pages, help lines, buttons, notices, status lines, CLI help, and chat-visible error/refusal messages). It applies ~80% ASD-STE100 principles, native phrasing, one word per concept, actor boundaries, call-site edge-value checks, and systematic tests or text fences so wording standards do not regress when new features land.
+`plain-wording` audits, rewrites, and locks down product UI copy, developer documentation (`docs/`, API/SDK references, setup/integration/migration guides, ADRs, `CONTRIBUTING.md`), and public doc comments (JSDoc/TSDoc, docstrings, GoDoc, Rustdoc). It classifies targets into audience-aware surfaces (`ui`, `docs`, `doc-comments`), applies ~80% ASD-STE100 principles, one word per concept, code/link truth checks, UI edge-value checks, and systematic tests or text fences.
 
-It includes a zero-dependency Python 3 scanner (`scripts/scan_copy.py`) supporting JS/TS, Python, JSON, and C-style source files with project-local config rules, narrow allowlists, and block exclusions.
+It includes a zero-dependency Python 3 scanner (`scripts/scan_wording.py`) supporting JS/TS, Python, JSON, C-style source files, Markdown/MDX/RST docs, and public doc comments with project terminology maps, surface-specific word limits, relative Markdown link checks, narrow allowlists, and block/section exclusions.
 
 ```text
-$plain-ui-copy Audit the user-facing copy files in this repo and rank issues by frequency.
-$plain-ui-copy 审查这个扩展的所有用户提示文案，修正问题并加上文本栅栏测试。
-$plain-ui-copy Run scan_copy.py on src/copy/ and check edge-value rendering for pluralization and punctuation.
+$plain-wording Audit the user-facing copy files in this repo and rank issues by frequency.
+$plain-wording 审查 docs/ 下的开发者文档和公开 JSDoc 注释，核对参数和链接真实性并修复问题。
+$plain-wording Run scan_wording.py on docs/ and --surface doc-comments on src/, then add a wording text fence.
 ```
 
 ## readme-craft
@@ -100,7 +100,7 @@ $skill-enhance Add acceptance evals to ./skills/report-writer and compare agains
     │   ├── SKILL.md
     │   ├── agents/
     │   └── references/
-    ├── plain-ui-copy/
+    ├── plain-wording/
     │   ├── SKILL.md
     │   ├── agents/
     │   ├── references/
@@ -126,7 +126,7 @@ Run all repository checks and skill test suites from the repository root with Ba
 
 ```bash
 python3 scripts/check-repo.py
-python3 skills/plain-ui-copy/scripts/test_scan_copy.py
+python3 skills/plain-wording/scripts/test_scan_wording.py
 bash skills/skill-enhance/scripts/test-all.sh
 ```
 

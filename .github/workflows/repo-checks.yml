@@ -43,5 +43,5 @@ jobs:
           python-version: "3.12"
       - name: Run repository structure, link, syntax, and JSON checks
         run: python3 scripts/check-repo.py
-      - name: Run plain-ui-copy unit tests
-        run: python3 skills/plain-ui-copy/scripts/test_scan_copy.py
+      - name: Run plain-wording unit tests
+        run: python3 skills/plain-wording/scripts/test_scan_wording.py

@@ -2,7 +2,7 @@
 
 Use this reference when auditing, rewriting, or locking down a skill's wording, terminology, and user-facing strings.
 
-It adapts plain-language principles (inspired by ASD-STE100 and `plain-ui-copy`) to Agent Skills. Instructions execute reliably, and user-facing text stays clear and consistent.
+It adapts plain-language principles (inspired by ASD-STE100 and `plain-wording`) to Agent Skills. Instructions execute reliably, and user-facing text stays clear and consistent.
 
 ## 1. Classify the three text surfaces first
 
@@ -12,7 +12,7 @@ Do not apply one flat rule set to every string inside a skill. Classify every fi
 | --- | --- | --- | --- |
 | **Discovery surface** | `SKILL.md` frontmatter (`description`, `argument-hint`), `agents/openai.yaml`, `When to Use` | Agent host router and user | High — concise, intent-first, explicit near-miss boundaries, `description` <= 1024 chars |
 | **Instruction surface** | `SKILL.md` body, `references/*.md`, non-user-facing templates | Agent and skill maintainer | High on clarity and truth — one action per step, condition before action, no ambiguous modals, one word per concept, no vague directives |
-| **User-facing surface** | Guided questions, option menus, CLI `--help`/usage/stderr messages in `scripts/`, fixed user-visible headings and notices in `assets/` or `SKILL.md` | End user | Strictest (full `plain-ui-copy` level) — plain phrasing, no jargon or internal module names, exact option-label parity, edge-value and punctuation checks |
+| **User-facing surface** | Guided questions, option menus, CLI `--help`/usage/stderr messages in `scripts/`, fixed user-visible headings and notices in `assets/` or `SKILL.md` | End user | Strictest (full `plain-wording` UI level) — plain phrasing, no jargon or internal module names, exact option-label parity, edge-value and punctuation checks |
 
 ### Mandatory exemptions (do not rewrite blindly)
 
