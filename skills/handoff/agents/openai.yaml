@@ -1,0 +1,4 @@
+interface:
+  display_name: "handoff"
+  short_description: "Hand off an unfinished task to a new session"
+  default_prompt: "Use $handoff to write a handoff note for this unfinished task and continue it in a new session."

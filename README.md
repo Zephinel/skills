@@ -1,10 +1,11 @@
 # Skills
 
-Four reusable agent skills for explaining technical topics, auditing and locking down plain-language UI copy, developer docs, and public doc comments, drafting and optimizing repository READMEs, and improving existing skills.
+Five reusable agent skills for explaining technical topics, handing off an unfinished task to a new session, auditing and locking down plain-language UI copy, developer docs, and public doc comments, drafting and optimizing repository READMEs, and improving existing skills.
 
 | Skill | Purpose |
 | --- | --- |
 | [explain](skills/explain/SKILL.md) | Explain concepts, mechanisms, procedures, and differences with clear language and focused visuals. |
+| [handoff](skills/handoff/SKILL.md) | Write a persistent handoff note for an unfinished task and continue it in a new interactive session of the same agent. |
 | [plain-wording](skills/plain-wording/SKILL.md) | Audit, rewrite, and systematically enforce plain-language UI copy, developer docs, and public doc comments with STE-inspired rules and a zero-dependency scanner. |
 | [readme-craft](skills/readme-craft/SKILL.md) | Draft, audit, and optimize repository READMEs as truthful, portable landing pages and indexes with visual review and anti-rot guards. |
 | [skill-enhance](skills/skill-enhance/SKILL.md) | Improve an existing skill's triggers, scope, workflow, wording and terminology clarity, references, scripts, and evaluations. |
@@ -14,21 +15,21 @@ Four reusable agent skills for explaining technical topics, auditing and locking
 Install any of the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add Zephinel/skills --skill explain --skill plain-wording --skill readme-craft --skill skill-enhance
+npx skills add Zephinel/skills --skill explain --skill handoff --skill plain-wording --skill readme-craft --skill skill-enhance
 ```
 
-To install all four globally for Codex without prompts:
+To install all five globally for Codex without prompts:
 
 ```bash
 npx skills add Zephinel/skills \
-  --skill explain --skill plain-wording --skill readme-craft --skill skill-enhance \
+  --skill explain --skill handoff --skill plain-wording --skill readme-craft --skill skill-enhance \
   --agent codex --global --yes
 ```
 
 Update installed global copies:
 
 ```bash
-npx skills update explain plain-wording readme-craft skill-enhance --global
+npx skills update explain handoff plain-wording readme-craft skill-enhance --global
 ```
 
 ## explain
@@ -43,6 +44,17 @@ Example prompts using Codex's `$skill-name` syntax:
 $explain Explain why a cache can return stale data. Use a small diagram.
 $explain Compare these two implementations and show the change as a diff.
 $explain Explain this deployment procedure in Chinese.
+```
+
+## handoff
+
+`handoff` moves an unfinished task to a new interactive session of the same agent, mainly when the remaining context is too small to finish it. It writes a persistent handoff note (defaulting to `~/.local/state/handoffs/` outside the repository, avoiding `/tmp`) covering the request, decisions, verified state, ruled-out attempts, and next steps, then starts the new session with that note as its first prompt.
+
+It contains no per-app commands. The agent identifies whether it runs as a TUI in a terminal app or in a GUI such as a desktop app, probes within a small context budget for how that environment opens a session, preserves safe settings, and reports whether the new session is running, waiting on a prompt, or launched without read-back verification. If it finds no working launch method, it gives you the handoff file and the exact steps to start the session yourself.
+
+```text
+$handoff Continue this task in a new session.
+$handoff 上下文快用完了，交接到新窗格继续。
 ```
 
 ## plain-wording
@@ -100,6 +112,9 @@ $skill-enhance Add acceptance evals to ./skills/report-writer and compare agains
     │   ├── SKILL.md
     │   ├── agents/
     │   └── references/
+    ├── handoff/
+    │   ├── SKILL.md
+    │   └── agents/
     ├── plain-wording/
     │   ├── SKILL.md
     │   ├── agents/
