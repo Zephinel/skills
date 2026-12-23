@@ -11,9 +11,9 @@ If the user requested the handoff, start immediately without asking again. If yo
 
 ## 1. Write the handoff note
 
-Bring the task to a safe stopping point before writing. Finish or undo any partial edit you started, and do not start new work. Verify mutable facts (such as the current branch and uncommitted files) with compact commands like `git status --short --branch` instead of relying on memory or full diffs. Do not commit, stash, or push only for the handoff.
+Bring the task to a safe stopping point before writing. Finish or undo any partial edit you started, and do not start new work. Wait for or stop active subagents and background tasks tied to this session so they do not conflict with the new session or terminate early. For independent sessions that must keep running (such as workers started by `orchestrate`), record their IDs and which session owns them. Verify mutable facts (such as the current branch and uncommitted files) with compact commands like `git status --short --branch` instead of relying on memory or full diffs. Do not commit, stash, or push only for the handoff.
 
-Write the handoff note to a new file outside the repository so it survives a reboot and remains readable by the new session. Default to `~/.local/state/handoffs/<YYYYMMDD-HHMM>-<slug>.md` (on Windows, `%LOCALAPPDATA%\handoffs\<YYYYMMDD-HHMM>-<slug>.md`), creating the directory if needed. Do not write to `/tmp`, because reboots can clear it. If sandbox rules block writing there, use another accessible persistent state directory outside the repository, or include the full handoff note in your reply so nothing is lost.
+Write the handoff note to a new file outside the repository so it survives a reboot and remains readable by the new session. Default to `~/.local/state/handoffs/<YYYYMMDD-HHMM>-<slug>.md` (on Windows, `%LOCALAPPDATA%\handoffs\<YYYYMMDD-HHMM>-<slug>.md`), creating the directory if needed. Do not write to `/tmp`, because reboots can clear it. If sandbox rules block writing there, use another accessible persistent state directory outside the repository, or ask the user for permission to write the default path. If writing outside the repository is denied or impossible, include the full handoff note in your reply and switch to the manual fallback in step 3.
 
 The new session sees none of the current conversation. Write the handoff note in the user's language using the template below, and omit empty sections.
 
@@ -78,7 +78,7 @@ Pass the full handoff note as the first prompt. In a terminal, check the agent's
 
 Inspect the new session when the environment supports reading its state or output. Confirm that it received the handoff note and started working. A created pane or window is not proof: the agent can wait at a sign-in, trust, or permission screen. Leave those prompts to the user. If the environment cannot inspect the new session's state, report it as launched but unverified and do not launch a second copy. If a launch command fails or times out, verify whether a session was already created before retrying so two sessions do not work on the same task.
 
-**Fallback:** If you find no working method or the launch fails, give the user the handoff file path and exact steps to start the new session. State clearly that the handoff has not started.
+**Fallback:** If no working launch method exists, the launch fails, or no handoff file could be written, give the user exact steps to start the new session manually. Include the handoff file path (or the inline handoff note) and state clearly that the handoff has not started.
 
 ## 4. Stop here
 
@@ -86,7 +86,7 @@ After the new session launches, it owns the task. Do not continue the task or ed
 
 Report to the user:
 
-- where the new session is and its status (running, waiting on a prompt, or launched but unverified)
-- the handoff file path
+- where the new session is and its status (running, waiting on a prompt, launched but unverified, or not started)
+- the handoff file path (if saved)
 - any settings you could not preserve
 - any open questions or approvals waiting on the user
