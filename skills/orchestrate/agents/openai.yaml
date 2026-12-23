@@ -1,0 +1,4 @@
+interface:
+  display_name: "orchestrate"
+  short_description: "Orchestrate worker sessions across parallel tasks"
+  default_prompt: "Use $orchestrate to split this job into tasks, start a worker session for each task, and supervise, accept, and integrate the results."

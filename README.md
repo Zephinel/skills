@@ -1,11 +1,12 @@
 # Skills
 
-Five reusable agent skills for explaining technical topics, handing off an unfinished task to a new session, auditing and locking down plain-language UI copy, developer docs, and public doc comments, drafting and optimizing repository READMEs, and improving existing skills.
+Six reusable agent skills for explaining technical topics, handing off an unfinished task to a new session, orchestrating worker sessions, auditing and locking down plain-language UI copy, developer docs, and public doc comments, drafting and optimizing repository READMEs, and improving existing skills.
 
 | Skill | Purpose |
 | --- | --- |
 | [explain](skills/explain/SKILL.md) | Explain concepts, mechanisms, procedures, and differences with clear language and focused visuals. |
 | [handoff](skills/handoff/SKILL.md) | Write a persistent handoff note for an unfinished task and continue it in a new interactive session of the same agent. |
+| [orchestrate](skills/orchestrate/SKILL.md) | Run one session as an orchestrator that splits a job into tasks, launches worker sessions or subagents, and supervises, reviews, and integrates results. |
 | [plain-wording](skills/plain-wording/SKILL.md) | Audit, rewrite, and systematically enforce plain-language UI copy, developer docs, and public doc comments with STE-inspired rules and a zero-dependency scanner. |
 | [readme-craft](skills/readme-craft/SKILL.md) | Draft, audit, and optimize repository READMEs as truthful, portable landing pages and indexes with visual review and anti-rot guards. |
 | [skill-enhance](skills/skill-enhance/SKILL.md) | Improve an existing skill's triggers, scope, workflow, wording and terminology clarity, references, scripts, and evaluations. |
@@ -15,21 +16,21 @@ Five reusable agent skills for explaining technical topics, handing off an unfin
 Install any of the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add Zephinel/skills --skill explain --skill handoff --skill plain-wording --skill readme-craft --skill skill-enhance
+npx skills add Zephinel/skills --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance
 ```
 
-To install all five globally for Codex without prompts:
+To install all six globally for Codex without prompts:
 
 ```bash
 npx skills add Zephinel/skills \
-  --skill explain --skill handoff --skill plain-wording --skill readme-craft --skill skill-enhance \
+  --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance \
   --agent codex --global --yes
 ```
 
 Update installed global copies:
 
 ```bash
-npx skills update explain handoff plain-wording readme-craft skill-enhance --global
+npx skills update explain handoff orchestrate plain-wording readme-craft skill-enhance --global
 ```
 
 ## explain
@@ -55,6 +56,17 @@ It contains no per-app commands. The agent identifies whether it runs as a TUI i
 ```text
 $handoff Continue this task in a new session.
 $handoff 上下文快用完了，交接到新窗格继续。
+```
+
+## orchestrate
+
+`orchestrate` runs the current session as a coordinator. It agrees on a task plan with you, writes persistent state and per-task briefs outside the repository (`~/.local/state/orchestrate/`, avoiding `/tmp`), and launches worker sessions sized to the task split (defaulting to two or three concurrent workers, running additional tasks in waves unless you ask for higher concurrency). It supervises progress, isolates parallel writers in separate working copies, verifies diffs and checks before accepting, and integrates results one task at a time.
+
+It prefers interactive sessions you can see and control, and uses subagents when you ask for them, for short read-only tasks, or when the environment cannot open sessions. Like `handoff`, it contains no per-app commands, discovers how the current app opens and controls sessions, and preserves safe permissions.
+
+```text
+$orchestrate Split this migration into tasks and run each one in its own session.
+$orchestrate 你来做调度，每个任务开一个新 session 实现，你负责监督和验收。
 ```
 
 ## plain-wording
@@ -113,6 +125,9 @@ $skill-enhance Add acceptance evals to ./skills/report-writer and compare agains
     │   ├── agents/
     │   └── references/
     ├── handoff/
+    │   ├── SKILL.md
+    │   └── agents/
+    ├── orchestrate/
     │   ├── SKILL.md
     │   └── agents/
     ├── plain-wording/
