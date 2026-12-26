@@ -1,0 +1,4 @@
+interface:
+  display_name: "typography"
+  short_description: "Audit and optimize web, product UI, and mixed CJK-Latin typography, scales, line breaking, and font loading"
+  default_prompt: "Use $typography to audit or optimize typography across CSS, Tailwind, templates, and mixed CJK-Latin copy, checking hierarchy, spacing, line breaks, type scales, and web font CLS."

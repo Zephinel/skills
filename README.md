@@ -1,6 +1,6 @@
 # Skills
 
-Six reusable agent skills for explaining technical topics, handing off an unfinished task to a new session, orchestrating worker sessions, auditing and locking down plain-language UI copy, developer docs, and public doc comments, drafting and optimizing repository READMEs, and improving existing skills.
+Seven reusable agent skills for explaining technical topics, handing off an unfinished task to a new session, orchestrating worker sessions, auditing and locking down plain-language UI copy, developer docs, and public doc comments, drafting and optimizing repository READMEs, improving existing skills, and auditing and optimizing web, product UI, and mixed Chinese-English typography.
 
 | Skill | Purpose |
 | --- | --- |
@@ -10,27 +10,28 @@ Six reusable agent skills for explaining technical topics, handing off an unfini
 | [plain-wording](skills/plain-wording/SKILL.md) | Audit, rewrite, and systematically enforce plain-language UI copy, developer docs, and public doc comments with STE-inspired rules and a zero-dependency scanner. |
 | [readme-craft](skills/readme-craft/SKILL.md) | Draft, audit, and optimize repository READMEs as truthful, portable landing pages and indexes with visual review and anti-rot guards. |
 | [skill-enhance](skills/skill-enhance/SKILL.md) | Improve an existing skill's triggers, scope, workflow, wording and terminology clarity, references, scripts, and evaluations. |
+| [typography](skills/typography/SKILL.md) | Audit and optimize web, product UI, and mixed Chinese-English typography across CSS, Tailwind, templates, and web font loading with a zero-dependency scanner. |
 
 ## Install
 
 Install any of the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add Zephinel/skills --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance
+npx skills add Zephinel/skills --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance --skill typography
 ```
 
-To install all six globally for Codex without prompts:
+To install all seven globally for Codex without prompts:
 
 ```bash
 npx skills add Zephinel/skills \
-  --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance \
+  --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance --skill typography \
   --agent codex --global --yes
 ```
 
 Update installed global copies:
 
 ```bash
-npx skills update explain handoff orchestrate plain-wording readme-craft skill-enhance --global
+npx skills update explain handoff orchestrate plain-wording readme-craft skill-enhance typography --global
 ```
 
 ## explain
@@ -108,6 +109,18 @@ $skill-enhance Review all of ./skills/report-writer. Improve its workflow withou
 $skill-enhance Add acceptance evals to ./skills/report-writer and compare against a frozen copy of its current version.
 ```
 
+## typography
+
+`typography` audits and optimizes web, product UI, and mixed Chinese-English (CJK-Latin) typography across `prose`, `ui`, and `display` surfaces. It checks visual hierarchy and proximity ratios, font-relative column measure (`ch` and `ic`), unitless line-height and descender clipping, size-tuned tracking, kerning, and typographic color, paragraph line breaking (`text-wrap: balance` / `pretty`, non-breaking ties), typeface selection, font pairing, perceived `x-height`, and inline code optical scaling, fine-grained `11px`–`16px` UI type scales, CJK-Latin mixed typesetting (`text-autospace`, optical centering for full-width punctuation, compound word-break protection), and web font CLS mitigation (`size-adjust`, subsetting, `unicode-range` leak guards).
+
+It includes a zero-dependency Python 3 scanner (`scripts/scan_typography.py`) for CSS/SCSS, HTML/JSX/TSX/Vue/Svelte/Astro templates, and Markdown prose with inline suppression comments and JSON configuration.
+
+```text
+$typography Audit the typography, type scale, and web font loading across src/ and styles/.
+$typography 检查这个项目的中英混排、行宽行高和标题断行，修复发现的问题。
+$typography Run scan_typography.py --strict-cjk-spacing on src/ and fix descender clipping and CLS font fallbacks.
+```
+
 ## Repository layout
 
 ```text
@@ -139,11 +152,16 @@ $skill-enhance Add acceptance evals to ./skills/report-writer and compare agains
     │   ├── SKILL.md
     │   ├── agents/
     │   └── references/
-    └── skill-enhance/
+    ├── skill-enhance/
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   ├── assets/
+    │   ├── evals/
+    │   ├── references/
+    │   └── scripts/
+    └── typography/
         ├── SKILL.md
         ├── agents/
-        ├── assets/
-        ├── evals/
         ├── references/
         └── scripts/
 ```
@@ -157,6 +175,7 @@ Run all repository checks and skill test suites from the repository root with Ba
 ```bash
 python3 scripts/check-repo.py
 python3 skills/plain-wording/scripts/test_scan_wording.py
+python3 skills/typography/scripts/test_scan_typography.py
 bash skills/skill-enhance/scripts/test-all.sh
 ```
 
