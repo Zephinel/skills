@@ -100,8 +100,31 @@ p, li {
 ```
 
 - **Landing-page headlines:** When rhetorical rhythm matters more than equal width, break by full sentence or phrase rather than letting `text-wrap: balance` split a clause mid-thought (for example, `"It works on my machine."` on line 1 and `"Ship it."` on line 2).
-- **Justification hazard:** `text-align: justify` redistributes end-of-line space between words. On narrow columns without `hyphens: auto`, a 4-word line stretches 3 spaces into distracting white rivers. Prefer left-aligned prose on the web, or pair justification with `hyphens: auto` and accurate `lang` attributes (or paragraph-wide engines such as Justif, and Good Rag for left-aligned rag tuning).
+- **Justification hazard:** `text-align: justify` redistributes end-of-line space between words. On narrow columns without `hyphens: auto` (and a matching `<html lang="...">` attribute), a 4-word line stretches 3 spaces into distracting white rivers. Prefer left-aligned prose on the web, or pair justification with `hyphens: auto` or a paragraph-wide engine.
 - **Non-breaking ties over `<br>`:** Replace hardcoded `<br>` inside fluid prose with `&nbsp;` (`\u00A0`) between words or values that must stay together (`128&nbsp;GB`, `24&nbsp;px`, `v2.4&nbsp;beta`).
+
+### Paragraph-wide line-breaking engines (Good Rag and Justif)
+
+Use a three-tier ladder so you do not add JS or build complexity to ordinary product screens while still having a clean path for editorial craft:
+
+| Tier | Approach | Best fit | Trade-off |
+| --- | --- | --- | --- |
+| **1. Native CSS (default)** | `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs, `&nbsp;` on inseparable pairs | Apps, docs, dashboards, and dynamic user content | Zero JS overhead, though browsers still limit lookahead and never micro-adjust spacing |
+| **2. Left-aligned whole-paragraph rag** | [Good Rag](https://goodrag.design/) (`npx good-rag@latest`, [Agent skill](https://goodrag.design/agent.md), InDesign `Auto Rag.jsx`, or PDF) | Editorial essays, marketing pages, and design systems with ragged-right copy | Jointly tunes line breaks, tracking (`±20/1000 em` default), and word spacing (`±20%` default) without altering words, either responsively or via precomputed breakpoints |
+| **3. Justified Knuth–Plass layout** | [Justif](https://github.com/lyallcooper/justif) (`npm install justif` or drop-in `auto.js` progressive enhancement) | Long-form essays, books, and print-inspired justified columns | Evaluates the whole paragraph with TeX hyphenation (requires `lang`), optical margin protrusion, optional `wdth`/tracking nudges, and CJK *kinsoku* rules while keeping native `text-align: justify` as fallback |
+
+**Adoption guardrails when using paragraph-wide engines:**
+
+- **Good Rag (spacing ceilings and responsive breaks):** Keep adjustments inside `Near perfect` limits (`±20/1000 em` / `±0.02em` tracking, `±20%` / `~0.05em` word spacing) for product pages and captions, or tighten to `Natural` (`±10/1000 em`, `±10%`) for essays and letters. Apply one uniform spacing value per line and leave the final line unstretched. On fluid columns, rely on `text-wrap: pretty` and `&nbsp;` ties. On columns fixed at specific breakpoints, scope manual breaks to that breakpoint with `<br class="rag">` (keeping a normal space before it so words never fuse when hidden):
+
+```css
+p { text-wrap: pretty; }
+br.rag { display: none; }
+@media (min-width: 1024px) { br.rag { display: inline; } }
+```
+
+- **Good Rag Agent skill vs `$typography`:** Use `$typography` for system-level web, UI, and CJK-Latin typography audits, tokens, font loading, and static scanning. Use the standalone Good Rag skill ([setup guide](https://goodrag.design/agent.md), [SKILL.md](https://goodrag.design/SKILL.md)) when you want focused left-aligned rag refinement across Web, Figma, InDesign, or slides without changing copy or design tokens, or when applying settings pasted from the `npx good-rag@latest` local panel (`"Apply these Good Rag settings in this codebase"`). For static sites (such as Cuvii's notes), precomputing break points across target widths avoids runtime layout work, while dynamic or user-generated text stays on native CSS.
+- **Justif:** Keep `text-align: justify` in CSS and set `<html lang="...">` so unsupported paragraphs (`display: flex`/`grid`, `contenteditable`, inline horizontal margins, mixed LTR/RTL) fall back gracefully. Because Justif renders cloned inline descendants while active, attach interactive listeners via event delegation on an ancestor rather than directly on inner links or spans, and note that Justif disables iOS Safari text inflation on enhanced paragraphs.
 
 ## 4. Typeface selection, pairings, and perceived size (`x-height`)
 

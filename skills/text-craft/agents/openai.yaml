@@ -1,0 +1,4 @@
+interface:
+  display_name: "text-craft"
+  short_description: "Orchestrate plain-wording and typography in a copy-first, typeset-second workflow with unified scanning"
+  default_prompt: "Use $text-craft to audit or optimize both wording clarity and typography across UI copy, docs, templates, and stylesheets in a copy-first, typeset-second pass."

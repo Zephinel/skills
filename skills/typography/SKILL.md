@@ -53,7 +53,7 @@ Do **not** modify:
 
 ### 3. Paragraph breaking and rag
 
-1. **Prevent single-word runts and ragged notches.** Browser greedy (first-fit) breaking packs each line independently. Apply `text-wrap: balance` to multi-line headings and short callouts, and `text-wrap: pretty` to body paragraphs. On landing heroes where phrasing outweighs equal line length, break by complete clause or sentence. For precomputed paragraph-wide optimization, consider tools such as Good Rag (left-aligned rag) or Justif (justified text).
+1. **Prevent single-word runts and ragged notches.** Browser greedy (first-fit) breaking packs each line independently. Start with native CSS: `text-wrap: balance` on multi-line headings and short callouts, and `text-wrap: pretty` on body paragraphs. On landing heroes where phrasing outweighs equal line length, break by complete clause or sentence. For publication-grade static prose where native breaking falls short, use a paragraph-wide engine: **Good Rag** for left-aligned rags (jointly tuning breaks, micro tracking, and word spacing) or **Justif** for Knuth–Plass justified text.
 2. **Avoid unhyphenated narrow justification.** Never apply `text-align: justify` to narrow responsive columns without `hyphens: auto` (or paragraph-wide justification), because greedy breaking stretches 3- or 4-word lines into wide rivers of whitespace.
 3. **Use non-breaking ties instead of fluid `<br>`.** Hardcoded `<br>` tags inside responsive paragraphs break mid-line when screen width changes. Use `&nbsp;` (`\u00A0`) to keep inseparable pairs (`128&nbsp;GB`, `24&nbsp;px`, version tags, short label tails) together.
 
@@ -108,7 +108,7 @@ The scanner catches code-level patterns, not visual density or viewport-specific
 1. **Token and scale coherence:** Count distinct `font-size` and `line-height` pairs across components to spot chaotic sprawl (`11.5px`, `12.5px`, `13px`, `13.5px`, `17px`) or coarse Tailwind defaults inside dense UI.
 2. **Rendered viewport check (when preview or browser tools exist):**
    - Run the zoom-out squint check for section hierarchy and proximity grouping.
-   - Test narrow (`375px`), medium (`768px`), and wide (`1440px`) viewports for unconstrained prose width, orphaned single-word runts, broken CJK two-character compounds in hero headings, and `g`/`y`/`p` descender clipping in buttons, tabs, and badges.
+   - Test narrow (`375px`), medium (`768px`), and wide (`1440px`) viewports for unconstrained prose width, ragged notches or orphaned single-word runts (confirming `text-wrap: balance` / `pretty` or paragraph-wide rag tooling where needed), broken CJK two-character compounds in hero headings, and `g`/`y`/`p` descender clipping in buttons, tabs, and badges.
    - Check network font requests and layout stability during cold loads to confirm language switchers do not pull unused `unicode-range` slices and fallback swaps do not jump headings.
    - If no rendered preview is available, state clearly in the report that findings come from static code analysis only.
 

@@ -1,6 +1,6 @@
 # Skills
 
-Seven reusable agent skills for explaining technical topics, handing off an unfinished task to a new session, orchestrating worker sessions, auditing and locking down plain-language UI copy, developer docs, and public doc comments, drafting and optimizing repository READMEs, improving existing skills, and auditing and optimizing web, product UI, and mixed Chinese-English typography.
+Eight reusable agent skills for explaining technical topics, handing off an unfinished task to a new session, orchestrating worker sessions, auditing and locking down plain-language UI copy, developer docs, and public doc comments, drafting and optimizing repository READMEs, improving existing skills, orchestrating copy and typography together, and auditing and optimizing web, product UI, and mixed Chinese-English typography.
 
 | Skill | Purpose |
 | --- | --- |
@@ -10,6 +10,7 @@ Seven reusable agent skills for explaining technical topics, handing off an unfi
 | [plain-wording](skills/plain-wording/SKILL.md) | Audit, rewrite, and systematically enforce plain-language UI copy, developer docs, and public doc comments with STE-inspired rules and a zero-dependency scanner. |
 | [readme-craft](skills/readme-craft/SKILL.md) | Draft, audit, and optimize repository READMEs as truthful, portable landing pages and indexes with visual review and anti-rot guards. |
 | [skill-enhance](skills/skill-enhance/SKILL.md) | Improve an existing skill's triggers, scope, workflow, wording and terminology clarity, references, scripts, and evaluations. |
+| [text-craft](skills/text-craft/SKILL.md) | Orchestrate `plain-wording` and `typography` in a copy-first, typeset-second workflow with unified severity scanning across UI copy, docs, templates, and stylesheets. |
 | [typography](skills/typography/SKILL.md) | Audit and optimize web, product UI, and mixed Chinese-English typography across CSS, Tailwind, templates, and web font loading with a zero-dependency scanner. |
 
 ## Install
@@ -17,21 +18,21 @@ Seven reusable agent skills for explaining technical topics, handing off an unfi
 Install any of the skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add Zephinel/skills --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance --skill typography
+npx skills add Zephinel/skills --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance --skill text-craft --skill typography
 ```
 
-To install all seven globally for Codex without prompts:
+To install all eight globally for Codex without prompts:
 
 ```bash
 npx skills add Zephinel/skills \
-  --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance --skill typography \
+  --skill explain --skill handoff --skill orchestrate --skill plain-wording --skill readme-craft --skill skill-enhance --skill text-craft --skill typography \
   --agent codex --global --yes
 ```
 
 Update installed global copies:
 
 ```bash
-npx skills update explain handoff orchestrate plain-wording readme-craft skill-enhance typography --global
+npx skills update explain handoff orchestrate plain-wording readme-craft skill-enhance text-craft typography --global
 ```
 
 ## explain
@@ -109,6 +110,18 @@ $skill-enhance Review all of ./skills/report-writer. Improve its workflow withou
 $skill-enhance Add acceptance evals to ./skills/report-writer and compare against a frozen copy of its current version.
 ```
 
+## text-craft
+
+`text-craft` is a thin orchestration skill that combines `plain-wording` and `typography` in a strict **copy-first, typeset-second** pipeline without duplicating their rule sets or scanners. It maps mixed targets across wording (`ui`, `docs`, `doc-comments`) and typography (`prose`, `ui`, `display`) surfaces, resolves cross-boundary trade-offs (copy trimming vs line-break tuning, centered heading punctuation, dynamic `0 / 1 / 2 / 3+` counters with `tabular-nums`, and CJK-Latin spacing), and hands off optional verbatim left-aligned rag polish to `good-rag`.
+
+It includes a zero-dependency Python 3 runner (`scripts/run_text_craft.py`) that discovers both companion scanners automatically, routes explicit files by supported extension, normalizes findings onto one `P0` / `P1` / `P2` priority scale, and reports missing companion scanners explicitly.
+
+```text
+$text-craft Audit both UI copy and typography across src/, styles/, and docs/, ranked P0 to P2.
+$text-craft 一起优化这个页面的中英文文案和文字排版，先改文案再调行宽、断行和中英混排。
+$text-craft Run run_text_craft.py --include-doc-comments --strict-cjk-spacing on src/ and docs/.
+```
+
 ## typography
 
 `typography` audits and optimizes web, product UI, and mixed Chinese-English (CJK-Latin) typography across `prose`, `ui`, and `display` surfaces. It checks visual hierarchy and proximity ratios, font-relative column measure (`ch` and `ic`), unitless line-height and descender clipping, size-tuned tracking, kerning, and typographic color, paragraph line breaking (`text-wrap: balance` / `pretty`, non-breaking ties), typeface selection, font pairing, perceived `x-height`, and inline code optical scaling, fine-grained `11px`–`16px` UI type scales, CJK-Latin mixed typesetting (`text-autospace`, optical centering for full-width punctuation, compound word-break protection), and web font CLS mitigation (`size-adjust`, subsetting, `unicode-range` leak guards).
@@ -159,6 +172,11 @@ $typography Run scan_typography.py --strict-cjk-spacing on src/ and fix descende
     │   ├── evals/
     │   ├── references/
     │   └── scripts/
+    ├── text-craft/
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   ├── references/
+    │   └── scripts/
     └── typography/
         ├── SKILL.md
         ├── agents/
@@ -175,6 +193,7 @@ Run all repository checks and skill test suites from the repository root with Ba
 ```bash
 python3 scripts/check-repo.py
 python3 skills/plain-wording/scripts/test_scan_wording.py
+python3 skills/text-craft/scripts/test_run_text_craft.py
 python3 skills/typography/scripts/test_scan_typography.py
 bash skills/skill-enhance/scripts/test-all.sh
 ```

@@ -45,5 +45,7 @@ jobs:
         run: python3 scripts/check-repo.py
       - name: Run plain-wording unit tests
         run: python3 skills/plain-wording/scripts/test_scan_wording.py
+      - name: Run text-craft unit tests
+        run: python3 skills/text-craft/scripts/test_run_text_craft.py
       - name: Run typography unit tests
         run: python3 skills/typography/scripts/test_scan_typography.py
